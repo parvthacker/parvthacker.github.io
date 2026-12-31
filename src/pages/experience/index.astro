@@ -2,9 +2,15 @@
 // Experience, education, awards and skills, in full.
 import Site from "../../layouts/Site.astro";
 import { profile } from "../../data/profile";
+import { pageData } from "../../lib/seo";
 ---
 
-<Site title="Experience" current="experience" description={`Experience, education and awards of ${profile.name}.`}>
+<Site
+  title="Experience"
+  current="experience"
+  description={`Experience, education, awards and skills of ${profile.name}, ${profile.role} at ${profile.place}.`}
+  data={pageData("Experience", "/experience/")}
+>
   <header class="pagehead">
     <div class="wrap">
       <h1>Experience</h1>

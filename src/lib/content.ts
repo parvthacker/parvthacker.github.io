@@ -43,7 +43,7 @@ export function authorsShort(authors: Author[]): { shown: Author[]; others: numb
   return { shown: authors.slice(0, cut), others: authors.length - cut };
 }
 
-export type NewsItem = { date: string; text: Seg[]; held: boolean };
+export type NewsItem = { date: string; iso?: string; text: Seg[]; held: boolean };
 
 /** News lines, newest first. A held entry can add a line of its own. */
 export async function getNews(): Promise<NewsItem[]> {
@@ -51,7 +51,7 @@ export async function getNews(): Promise<NewsItem[]> {
   if (!showHeld) return pub;
   const held: NewsItem[] = (await getCollection("held"))
     .filter((e) => e.data.news)
-    .map((e) => ({ date: e.data.news!.date, text: [e.data.news!.text], held: true }));
+    .map((e) => ({ date: e.data.news!.date, iso: e.data.news!.iso, text: [e.data.news!.text], held: true }));
   return [...held, ...pub];
 }
 

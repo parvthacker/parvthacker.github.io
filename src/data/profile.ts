@@ -9,6 +9,18 @@ export const profile = {
   name: "Parv Thacker",
   role: "M.Tech student in Artificial Intelligence",
   place: "IIT Gandhinagar",
+  // The browser-tab title of the home page, which is also the headline of a search result.
+  siteTitle: "Parv Thacker · M.Tech in AI, IIT Gandhinagar",
+  // Institutions and topics, for the structured data search engines read (see src/lib/seo.ts).
+  affiliation: { name: "Indian Institute of Technology Gandhinagar", href: "https://iitgn.ac.in/" },
+  alumniOf: [{ name: "Nirma University", href: "https://nirmauni.ac.in/" }],
+  topics: [
+    "Machine learning for health sensing",
+    "Self-supervised learning for time series",
+    "Sleep health monitoring",
+    "Wearable sensing",
+    "Large language models",
+  ],
   // Used for the page description that search engines and link previews show.
   description:
     "Parv Thacker is an M.Tech student in Artificial Intelligence at IIT Gandhinagar, working on machine learning for health sensing.",
@@ -55,6 +67,7 @@ export const profile = {
   news: [
     {
       date: "Sep 2026",
+      iso: "2026-09",
       text: [
         { text: "Efficient Time Series SSL via Signal Descriptors", href: "/research/signal-descriptors/" },
         " accepted at IEEE DSAA 2026.",
@@ -62,11 +75,12 @@ export const profile = {
     },
     {
       date: "Jun 2026",
+      iso: "2026-06",
       text: ["Oral presentation of an earlier version at the MILETS workshop, KDD 2026."],
     },
-    { date: "Jan 2026", text: ["IndiaAI M.Tech Fellowship awarded, for the thesis on sleep health."] },
-    { date: "2025", text: ["Started the M.Tech at IIT Gandhinagar and joined the Sustainability Lab."] },
-  ] as { date: string; text: Seg[] }[],
+    { date: "Jan 2026", iso: "2026-01", text: ["IndiaAI M.Tech Fellowship awarded, for the thesis on sleep health."] },
+    { date: "2025", iso: "2025", text: ["Started the M.Tech at IIT Gandhinagar and joined the Sustainability Lab."] },
+  ] as { date: string; iso: string; text: Seg[] }[],
 
   // The public stand-in for work that is under review. The full entry lives in src/content/held/,
   // and replaces this one in the local preview.

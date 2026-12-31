@@ -3,11 +3,17 @@
 import Site from "../../layouts/Site.astro";
 import { profile } from "../../data/profile";
 import { getProjects, urlOf } from "../../lib/content";
+import { listData } from "../../lib/seo";
 
 const projects = await getProjects();
 ---
 
-<Site title="Projects" current="projects" description={`Projects by ${profile.name}.`}>
+<Site
+  title="Projects"
+  current="projects"
+  description={`Course and independent projects by ${profile.name}: LLM detoxification, medical question answering, a VR assistant, explainability and IoT lighting.`}
+  data={listData("Projects", "/projects/", projects)}
+>
   <header class="pagehead">
     <div class="wrap">
       <h1>Projects</h1>

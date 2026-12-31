@@ -5,6 +5,7 @@ import { render } from "astro:content";
 import Site from "../layouts/Site.astro";
 import Authors from "./Authors.astro";
 import { isResearch, paperTitle, kindLabel, whereWhen, leadPicture, urlOf, type Entry } from "../lib/content";
+import { entryData, citationTags } from "../lib/seo";
 
 interface Props {
   entry: Entry;
@@ -22,7 +23,16 @@ const home = paper ? { href: "/research/", label: "All research" } : { href: "/p
 const kicker = paper ? (pub!.venueLong ?? whereWhen(data)) : `${kindLabel[data.kind]} · ${whereWhen(data)}`;
 ---
 
-<Site title={data.short} description={data.summary} current={paper ? "research" : "projects"}>
+<Site
+  title={paper ? paperTitle(entry) : data.short}
+  description={data.summary}
+  current={paper ? "research" : "projects"}
+  type="article"
+  data={entryData(entry)}
+>
+  <Fragment slot="head">
+    {paper && citationTags(entry).map((t) => <meta name={t.name} content={t.content} />)}
+  </Fragment>
   <article class="article">
     <p><a class="backlink" href={home.href}>{home.label}</a></p>
     <p class="meta kicker">{kicker}</p>
@@ -60,7 +70,7 @@ const kicker = paper ? (pub!.venueLong ?? whereWhen(data)) : `${kindLabel[data.k
 
     <dl class="details">
       <div><dt class="meta">Team</dt><dd>{data.team}</dd></div>
-      {data.role && <div><dt class="meta">My role</dt><dd>{data.role}</dd></div>}
+      {data.role && <div><dt class="meta">Role</dt><dd>{data.role}</dd></div>}
       {data.tools.length > 0 && <div><dt class="meta">Tools</dt><dd>{data.tools.join(", ")}</dd></div>}
     </dl>
 

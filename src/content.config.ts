@@ -48,7 +48,7 @@ const entrySchema = ({ image }: SchemaContext) =>
       })
       .optional(),
     // Only used by held entries: a line for the News list.
-    news: z.object({ date: z.string(), text: z.string() }).optional(),
+    news: z.object({ date: z.string(), iso: z.string().optional(), text: z.string() }).optional(),
   });
 
 // Held content is only loaded in the dev server, or in a build run with SHOW_HELD=1.

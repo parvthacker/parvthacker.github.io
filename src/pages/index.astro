@@ -5,13 +5,14 @@ import Rich from "../components/Rich.astro";
 import Authors from "../components/Authors.astro";
 import { profile } from "../data/profile";
 import { getResearch, getProjects, getNews, hasPage, urlOf, paperTitle, authorsShort } from "../lib/content";
+import { homeData } from "../lib/seo";
 
 const research = await getResearch();
 const projects = await getProjects();
 const news = await getNews();
 ---
 
-<Site current="home">
+<Site current="home" data={homeData()}>
   <section class="hero">
     <div class="wrap">
       <h1>{profile.name}</h1>
@@ -21,7 +22,7 @@ const news = await getNews();
       </div>
       <p class="actions">
         <a class="button" href={`mailto:${profile.email}`}>Email</a>
-        {profile.links.map((l) => <a class="more" href={l.href}>{l.label}</a>)}
+        {profile.links.map((l) => <a class="more" href={l.href} rel="me">{l.label}</a>)}
         {profile.cv && <a class="more" href={profile.cv.href}>{profile.cv.label}</a>}
       </p>
     </div>
@@ -34,7 +35,7 @@ const news = await getNews();
         {
           news.map((n) => (
             <li>
-              <span class="meta">{n.date}</span>
+              {n.iso ? <time class="meta" datetime={n.iso}>{n.date}</time> : <span class="meta">{n.date}</span>}
               <span>
                 <Rich text={n.text} />
                 {n.held && <span class="held-tag">held</span>}

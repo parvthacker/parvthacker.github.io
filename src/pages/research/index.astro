@@ -6,12 +6,18 @@ import Authors from "../../components/Authors.astro";
 import Thumb from "../../components/Thumb.astro";
 import { profile } from "../../data/profile";
 import { getResearch, hasPage, urlOf, paperTitle, pictureOf } from "../../lib/content";
+import { listData } from "../../lib/seo";
 
 const items = await getResearch();
 const byId = (id?: string) => items.find((e) => e.id === id);
 ---
 
-<Site title="Research" current="research" description={`Research by ${profile.name}.`}>
+<Site
+  title="Research"
+  current="research"
+  description={`Papers, workshop papers and thesis work by ${profile.name}, on self-supervised learning for sensor time series and sleep health sensing.`}
+  data={listData("Research", "/research/", items)}
+>
   <header class="pagehead">
     <div class="wrap">
       <h1>Research</h1>
