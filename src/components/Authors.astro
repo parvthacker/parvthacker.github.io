@@ -1,0 +1,13 @@
+---
+// An author list. Parv's name is set in bold, and a star marks equal contribution.
+import type { Author } from "../lib/content";
+
+interface Props {
+  authors: Author[];
+  /** How many more authors were left off the end, for one-line listings. */
+  others?: number;
+}
+const { authors, others = 0 } = Astro.props;
+---
+
+{authors.map((a, i) => <>{i > 0 && ", "}{a.me ? <b>{a.name}</b> : a.name}{a.star && "*"}</>)}{others > 0 && ` and ${others} others`}

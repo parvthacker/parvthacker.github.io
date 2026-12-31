@@ -1,0 +1,132 @@
+---
+// Home: the bio, the news (which lives only here), and two-line teasers that lead to the full pages.
+import Site from "../layouts/Site.astro";
+import Rich from "../components/Rich.astro";
+import Authors from "../components/Authors.astro";
+import { profile } from "../data/profile";
+import { getResearch, getProjects, getNews, hasPage, urlOf, paperTitle, authorsShort } from "../lib/content";
+
+const research = await getResearch();
+const projects = await getProjects();
+const news = await getNews();
+---
+
+<Site current="home">
+  <section class="hero">
+    <div class="wrap">
+      <h1>{profile.name}</h1>
+      <p class="sub">{profile.role}, {profile.place}</p>
+      <div class="bio">
+        {profile.bio.map((p) => <p><Rich text={p} /></p>)}
+      </div>
+      <p class="actions">
+        <a class="button" href={`mailto:${profile.email}`}>Email</a>
+        {profile.links.map((l) => <a class="more" href={l.href}>{l.label}</a>)}
+        {profile.cv && <a class="more" href={profile.cv.href}>{profile.cv.label}</a>}
+      </p>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="news">
+    <div class="wrap">
+      <h2 id="news">News</h2>
+      <ul class="news" role="list">
+        {
+          news.map((n) => (
+            <li>
+              <span class="meta">{n.date}</span>
+              <span>
+                <Rich text={n.text} />
+                {n.held && <span class="held-tag">held</span>}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="research">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="research">Research</h2>
+        <a class="more" href="/research/">All research</a>
+      </div>
+      <ul class="teasers" role="list">
+        {
+          research.map((e) => {
+            const a = authorsShort(e.data.publication!.authors);
+            return (
+              <li>
+                <h3>
+                  {hasPage(e) ? <a href={urlOf(e)}>{paperTitle(e)}</a> : paperTitle(e)}
+                  {e.held && <span class="held-tag">held</span>}
+                </h3>
+                <p class="meta">
+                  <Authors authors={a.shown} others={a.others} /> · {e.data.publication!.venue}
+                </p>
+              </li>
+            );
+          })
+        }
+        {
+          !research.some((e) => e.held) && (
+            <li>
+              <h3>{profile.underReview.title}</h3>
+              <p class="meta">{profile.underReview.status}</p>
+            </li>
+          )
+        }
+        <li>
+          <h3>{profile.thesis.title}</h3>
+          <p class="meta">{profile.thesis.status}</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="projects">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="projects">Projects</h2>
+        <a class="more" href="/projects/">All projects</a>
+      </div>
+      <ul class="teasers" role="list">
+        {
+          projects.map((e) => (
+            <li>
+              <h3>
+                <a href={urlOf(e)}>{e.data.short}</a>
+                {e.held && <span class="held-tag">held</span>}
+              </h3>
+              <p class="meta">
+                {e.data.context} · {e.data.team} · {e.data.year}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="experience">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="experience">Experience</h2>
+        <a class="more" href="/experience/">Experience and education</a>
+      </div>
+      <ul class="teasers" role="list">
+        {
+          profile.experience.map((x) => (
+            <li>
+              <h3>{x.role}</h3>
+              <p class="meta">
+                {x.org} · {x.years}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Site>

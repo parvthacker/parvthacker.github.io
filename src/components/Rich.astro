@@ -1,0 +1,11 @@
+---
+// Running text with links in it. See the Seg type in src/data/profile.ts.
+import type { Seg } from "../data/profile";
+
+interface Props {
+  text: Seg[];
+}
+const { text } = Astro.props;
+---
+
+{text.map((s) => (typeof s === "string" ? s : <a href={s.href}>{s.text}</a>))}

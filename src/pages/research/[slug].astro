@@ -1,0 +1,14 @@
+---
+// One page per piece of research that has a write-up.
+import EntryPage from "../../components/EntryPage.astro";
+import { getResearch, hasPage, nextOf } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const pages = (await getResearch()).filter(hasPage);
+  return pages.map((entry) => ({ params: { slug: entry.id }, props: { entry, next: nextOf(pages, entry.id) } }));
+}
+
+const { entry, next } = Astro.props;
+---
+
+<EntryPage entry={entry} next={next} />

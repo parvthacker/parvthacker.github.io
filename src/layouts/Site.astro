@@ -1,0 +1,118 @@
+---
+// The shell every page shares: <head>, the top bar and the footer.
+import { Font } from "astro:assets";
+import "../styles/site.css";
+import { profile } from "../data/profile";
+
+interface Props {
+  /** Page title. Leave out on the home page. */
+  title?: string;
+  description?: string;
+  /** Which top-bar entry this page belongs to. */
+  current?: "home" | "research" | "projects" | "experience";
+}
+const { title, description = profile.description, current } = Astro.props;
+const pageTitle = title ? `${title} · ${profile.name}` : profile.name;
+const canonical = new URL(Astro.url.pathname, import.meta.env.SITE).href;
+
+const nav = [
+  { id: "home", label: "Home", href: "/" },
+  { id: "research", label: "Research", href: "/research/" },
+  { id: "projects", label: "Projects", href: "/projects/" },
+  { id: "experience", label: "Experience", href: "/experience/" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-garamond" />
+    <script is:inline>
+      // Apply a saved theme choice before the first paint, so the page does not flash.
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="/">{profile.name}</a>
+        <nav aria-label="Main">
+          {
+            nav.map((n) => (
+              <a href={n.href} aria-current={n.id === current ? "page" : undefined}>
+                {n.label}
+              </a>
+            ))
+          }
+          {profile.cv && <a href={profile.cv.href}>{profile.cv.label}</a>}
+        </nav>
+        <button class="theme" type="button" role="switch" aria-checked="false" title="Switch between light and dark" hidden>
+          <span>Dark</span>
+          <span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>Last updated {profile.updated}.</p>
+        <p class="linkrow">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          {profile.links.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a href={profile.lab.href}>{profile.lab.label}</a>
+        </p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      // The light and dark switch. Without JavaScript it stays hidden and the page follows the system setting.
+      (function () {
+        var root = document.documentElement;
+        var button = document.querySelector(".theme");
+        if (!button) return;
+        var system = window.matchMedia("(prefers-color-scheme: dark)");
+        function isDark() {
+          var chosen = root.dataset.theme;
+          return chosen ? chosen === "dark" : system.matches;
+        }
+        function show() {
+          button.setAttribute("aria-checked", String(isDark()));
+        }
+        button.hidden = false;
+        show();
+        button.addEventListener("click", function () {
+          var next = isDark() ? "light" : "dark";
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+          show();
+        });
+        system.addEventListener("change", show);
+      })();
+    </script>
+  </body>
+</html>

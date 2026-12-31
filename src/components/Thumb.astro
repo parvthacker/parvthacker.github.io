@@ -1,0 +1,24 @@
+---
+// The small figure beside an entry in a list. Renders nothing when the entry has no picture.
+import { Image } from "astro:assets";
+import { pictureOf, type Entry } from "../lib/content";
+
+interface Props {
+  entry: Entry;
+}
+const { entry } = Astro.props;
+const pic = pictureOf(entry.data);
+const alt = entry.data.coverAlt ?? "";
+---
+
+{
+  pic && (
+    <div class="thumb" data-fit={entry.data.coverFit}>
+      {pic.format === "svg" ? (
+        <img src={pic.src} alt={alt} width={pic.width} height={pic.height} loading="lazy" decoding="async" />
+      ) : (
+        <Image src={pic} alt={alt} widths={[220, 440, 660]} sizes="220px" loading="lazy" />
+      )}
+    </div>
+  )
+}

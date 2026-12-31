@@ -1,0 +1,74 @@
+---
+// Experience, education, awards and skills, in full.
+import Site from "../../layouts/Site.astro";
+import { profile } from "../../data/profile";
+---
+
+<Site title="Experience" current="experience" description={`Experience, education and awards of ${profile.name}.`}>
+  <header class="pagehead">
+    <div class="wrap">
+      <h1>Experience</h1>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      {
+        profile.experience.map((x) => (
+          <div class="kv">
+            <h3>{x.role}</h3>
+            <span class="meta when">{x.years}</span>
+            <p class="meta">{x.org}</p>
+            <p>{x.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="education">
+    <div class="wrap">
+      <h2 id="education">Education</h2>
+      {
+        profile.education.map((x) => (
+          <div class="kv">
+            <h3>{x.degree}</h3>
+            <span class="meta when">{x.years}</span>
+            <p class="meta">{x.school}</p>
+            <p>{x.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="awards">
+    <div class="wrap">
+      <h2 id="awards">Awards</h2>
+      {
+        profile.awards.map((x) => (
+          <div class="kv">
+            <h3>{x.title}</h3>
+            <p class="meta">{x.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="skills">
+    <div class="wrap">
+      <h2 id="skills">Skills</h2>
+      <dl class="skills">
+        {
+          profile.skills.map((s) => (
+            <div>
+              <dt>{s.group}</dt>
+              <dd>{s.items.join(", ")}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+</Site>

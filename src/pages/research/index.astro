@@ -1,0 +1,71 @@
+---
+// All research in one list: papers, workshop papers, work under review and the thesis.
+import Site from "../../layouts/Site.astro";
+import Rich from "../../components/Rich.astro";
+import Authors from "../../components/Authors.astro";
+import Thumb from "../../components/Thumb.astro";
+import { profile } from "../../data/profile";
+import { getResearch, hasPage, urlOf, paperTitle, pictureOf } from "../../lib/content";
+
+const items = await getResearch();
+const byId = (id?: string) => items.find((e) => e.id === id);
+---
+
+<Site title="Research" current="research" description={`Research by ${profile.name}.`}>
+  <header class="pagehead">
+    <div class="wrap">
+      <h1>Research</h1>
+      <p class="lede"><Rich text={profile.researchLine} /></p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      {
+        items.map((e) => {
+          const pub = e.data.publication!;
+          const page = hasPage(e);
+          const full = byId(e.data.seeAlso);
+          return (
+            <article class:list={["item", { text: !pictureOf(e.data) }]}>
+              <Thumb entry={e} />
+              <div>
+                <h3>
+                  {page ? <a href={urlOf(e)}>{paperTitle(e)}</a> : paperTitle(e)}
+                  {e.held && <span class="held-tag">held, local only</span>}
+                </h3>
+                <p class="meta"><Authors authors={pub.authors} /></p>
+                <p class="meta">{pub.venueLong ?? pub.venue}</p>
+                <p class="body">{e.data.summary}</p>
+                {pub.note && <p class="meta" style="margin-top: 0.5rem">{pub.note}</p>}
+                <p class="linkrow">
+                  {page && <a class="more" href={urlOf(e)}>Read more</a>}
+                  {!page && full && <a class="more" href={urlOf(full)}>The full paper</a>}
+                  {e.data.links.map((l) => <a class="more" href={l.href}>{l.label}</a>)}
+                </p>
+              </div>
+            </article>
+          );
+        })
+      }
+      {
+        !items.some((e) => e.held) && (
+          <article class="item text">
+            <div>
+              <h3>{profile.underReview.title}</h3>
+              <p class="meta">{profile.underReview.status}</p>
+              <p class="body">{profile.underReview.text}</p>
+            </div>
+          </article>
+        )
+      }
+      <article class="item text">
+        <div>
+          <h3>{profile.thesis.title}</h3>
+          <p class="meta">{profile.thesis.status}</p>
+          <p class="body">{profile.thesis.text}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</Site>

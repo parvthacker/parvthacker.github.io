@@ -1,0 +1,59 @@
+---
+// Every project in full, then the smaller course projects.
+import Site from "../../layouts/Site.astro";
+import { profile } from "../../data/profile";
+import { getProjects, urlOf } from "../../lib/content";
+
+const projects = await getProjects();
+---
+
+<Site title="Projects" current="projects" description={`Projects by ${profile.name}.`}>
+  <header class="pagehead">
+    <div class="wrap">
+      <h1>Projects</h1>
+      <p class="lede">
+        Course and independent projects. Papers and the thesis are under <a href="/research/">Research</a>.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      {
+        projects.map((e) => (
+          <article class="item text">
+            <div>
+              <h3>
+                <a href={urlOf(e)}>{e.data.short}</a>
+                {e.held && <span class="held-tag">held, local only</span>}
+              </h3>
+              <p class="meta">
+                {e.data.context} · {e.data.team} · {e.data.year}
+              </p>
+              <p class="body">{e.data.summary}</p>
+              <p class="linkrow">
+                <a class="more" href={urlOf(e)}>Read more</a>
+                {e.data.links.map((l) => <a class="more" href={l.href}>{l.label}</a>)}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="smaller">
+    <div class="wrap">
+      <h2 id="smaller">Smaller course projects</h2>
+      <ul class="also">
+        {
+          profile.more.map((m) => (
+            <li>
+              <b>{m.title}.</b> {m.text} <span class="meta">{m.context}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Site>
